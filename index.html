@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaustubh Pawar — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #FAFAF7;
+      --navy:     #1A1A2E;
+      --coral:    #FF6B6B;
+      --mint:     #4ECDC4;
+      --gold:     #FFD93D;
+      --lavender:#A8A4CE;
+      --light-navy: #2D2D4A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Prevent scrolling when modal is active */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 2.5rem;
+      background: rgba(250,250,247,0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--navy);
+    }
+    .nav-logo {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500; letter-spacing: 0.04em;
+      color: var(--navy); text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -3px;
+      width: 0; height: 2px; background: var(--coral);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--coral); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 6rem 2.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 1.3rem; color: var(--coral);
+      margin-bottom: 0.5rem;
+    }
+    .hero-name {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 700; line-height: 1.05;
+      color: var(--navy);
+    }
+    .hero-name span { color: var(--coral); }
+    .hero-tagline {
+      font-size: 1.15rem; font-weight: 400;
+      color: var(--light-navy); opacity: 0.75;
+      max-width: 520px; margin-top: 1.2rem;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 2rem; padding: 0.8rem 1.8rem;
+      background: var(--navy); color: var(--cream);
+      text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      border: 2px solid var(--navy);
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover {
+      background: var(--coral); border-color: var(--coral);
+      transform: translate(-2px,-2px);
+    }
+    .hero-doodles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5rem 2.5rem; position: relative; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1rem; color: var(--mint); font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700; color: var(--navy);
+      line-height: 1.1; margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy); }
+    #about .section-label { color: var(--gold); }
+    #about .section-title { color: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .about-text p {
+      color: rgba(250,250,247,0.78);
+      font-size: 1rem; margin-bottom: 1rem;
+    }
+    .skills-list {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem;
+    }
+    .skill-tag {
+      padding: 0.35rem 0.9rem;
+      border: 2px solid rgba(255,255,255,0.2);
+      color: var(--cream); font-size: 0.82rem; font-weight: 500;
+      border-radius: 0;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--mint); color: var(--mint); }
+    .about-doodle-wrap {
+      display: flex; justify-content: center; align-items: center;
+      position: relative;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--cream); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    /* Core Card (Normal State - White Background) */
+    .project-card {
+      border: 3px solid var(--navy) !important;
+      padding: 1.8rem !important;
+      background: #FFFFFF !important;
+      position: relative;
+      cursor: default;
+      
+      /* Solid Hand-Drawn Offset Shadow Styling */
+      box-shadow: 6px 6px 0px 0px var(--navy) !important;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    
+    /* Disables buggy overlay stacking layer completely */
+    .project-card::before {
+      display: none !important;
+    }
+    
+    /* ── CARD HOVER FLIP STATE ── */
+    .project-card:hover { 
+      transform: translate(-4px, -4px) !important; 
+      background: var(--navy) !important; 
+      
+      /* Multi-layered shadow trick: 1st layer builds white core, 2nd layer paints outer perimeter navy border line */
+      box-shadow: 10px 10px 0px 0px #FFFFFF, 10px 10px 0px 3px var(--navy) !important;
+    }
+    
+    .card-accent {
+      width: 32px; height: 4px; margin-bottom: 1.1rem;
+    }
+    
+    /* Title Font Color Dynamics */
+    .project-card h3 {
+      font-family: 'Caveat', cursive !important;
+      font-size: 1.6rem !important; font-weight: 700 !important;
+      color: var(--navy) !important;
+      margin-bottom: 0.5rem !important;
+      transition: color 0.2s ease !important;
+    }
+    .project-card:hover h3 {
+      color: var(--coral) !important;
+    }
+    
+    /* Body Paragraph Font Color Dynamics */
+    .project-card p {
+      font-size: 0.9rem !important; 
+      color: #333333 !important;
+      line-height: 1.6 !important;
+      margin-bottom: 1.2rem !important;
+      transition: color 0.2s ease !important;
+    }
+    .project-card:hover p {
+      color: var(--cream) !important;
+      opacity: 0.95 !important;
+    }
+    
+    .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    
+    /* Skill Pills Borders & Text */
+    .card-tag {
+      font-size: 0.72rem !important; font-weight: 600 !important; letter-spacing: 0.06em !important;
+      padding: 0.2rem 0.6rem !important;
+      background: var(--cream) !important; 
+      border: 1.5px solid var(--navy) !important;
+      color: var(--navy) !important;
+      transition: all 0.2s ease !important;
+    }
+    .project-card:hover .card-tag {
+      background: var(--light-navy) !important;
+      border-color: rgba(255,255,255,0.3) !important;
+      color: var(--cream) !important;
+    }
+    
+    /* View Project Action Button Color Dynamics */
+    .card-link {
+      display: inline-flex !important; align-items: center !important; gap: 0.35rem !important;
+      margin-top: 1.2rem !important; font-size: 0.85rem !important; font-weight: 600 !important;
+      color: var(--navy) !important;
+      text-decoration: none !important;
+      border-bottom: 2px solid var(--coral) !important;
+      transition: color 0.2s ease, border-color 0.2s ease !important;
+    }
+    .project-card:hover .card-link {
+      color: var(--gold) !important;
+      border-bottom-color: var(--gold) !important;
+    }
+    .project-card:hover .card-link:hover {
+      color: #FFF !important;
+      border-bottom-color: #FFF !important;
+    }
+
+    /* ── SLIDESHOW MODAL BOX ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(26, 26, 46, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1; pointer-events: auto;
+    }
+    .modal-window {
+      background: var(--cream);
+      border: 3px solid var(--navy);
+      width: 100%; max-width: 700px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2.2rem;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+      box-shadow: 8px 8px 0px var(--navy);
+    }
+    .modal-overlay.active .modal-window {
+      transform: translateY(0);
+    }
+    .modal-close-btn {
+      position: absolute; top: 1rem; right: 1.2rem;
+      background: none; border: none;
+      font-size: 2rem; color: var(--navy);
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      z-index: 10;
+      transition: color 0.15s;
+    }
+    .modal-close-btn:hover { color: var(--coral); }
+    
+    .modal-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem; color: var(--coral); font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .modal-title {
+      font-family: 'Caveat', cursive;
+      font-size: 2.5rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 1.2rem; line-height: 1.1;
+    }
+
+    /* Slideshow Container */
+    .modal-slideshow-wrap {
+      width: 100%; height: 280px;
+      background: var(--light-navy);
+      border: 2px solid var(--navy);
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .modal-img-placeholder {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem; color: rgba(250,250,247,0.4);
+      text-align: center; padding: 1rem;
+    }
+    .modal-slide-img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: none;
+    }
+    .modal-slide-img.active {
+      display: block;
+    }
+    /* Slideshow Arrow Navigation Buttons */
+    .slide-nav-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: var(--cream); border: 2px solid var(--navy);
+      color: var(--navy); font-size: 1.1rem; font-weight: bold;
+      width: 36px; height: 36px; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      transition: background 0.15s, transform 0.1s;
+      z-index: 5;
+    }
+    .slide-nav-btn:hover { background: var(--gold); }
+    .slide-nav-btn:active { transform: translateY(-50%) scale(0.95); }
+    .slide-nav-prev { left: 10px; }
+    .slide-nav-next { right: 10px; }
+
+    .modal-body-desc {
+      font-size: 0.95rem; color: #333; margin-bottom: 1.5rem;
+    }
+    
+    /* Project Link Box Section */
+    .modal-repo-box {
+      margin-top: 1.5rem; margin-bottom: 1.5rem;
+      padding: 0.8rem 1.2rem;
+      background: rgba(78, 205, 196, 0.1);
+      border: 2px dashed var(--mint);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.8rem;
+    }
+    .modal-repo-text {
+      font-size: 0.88rem; font-weight: 500; color: var(--light-navy);
+    }
+    .modal-repo-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-family: 'Caveat', cursive; font-size: 1.3rem; font-weight: 700;
+      color: var(--navy); text-decoration: none;
+      border-bottom: 2px solid var(--mint);
+      transition: color 0.15s;
+    }
+    .modal-repo-link:hover { color: var(--mint); }
+
+    .modal-steps-heading {
+      font-family: 'Caveat', cursive;
+      font-size: 1.6rem; color: var(--navy);
+      margin-bottom: 0.6rem; border-bottom: 2px dashed var(--lavender);
+      padding-bottom: 0.2rem;
+    }
+    .modal-steps-list {
+      list-style: none; padding-left: 0.2rem;
+    }
+    .modal-steps-list li {
+      position: relative; padding-left: 1.5rem; margin-bottom: 0.6rem;
+      font-size: 0.9rem; color: #444;
+    }
+    .modal-steps-list li::before {
+      content: '✦'; position: absolute; left: 0; top: 0;
+      color: var(--mint); font-size: 0.9rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(135deg, #f0f0ff 0%, #fff5f5 100%);
+      text-align: center;
+    }
+    #contact .section-title { margin-bottom: 1rem; }
+    #contact p {
+      color: var(--light-navy); opacity: 0.7;
+      max-width: 440px; margin: 0 auto 2rem;
+    }
+    .contact-links {
+      display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap;
+    }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border: 2px solid var(--navy);
+      color: var(--navy); text-decoration: none;
+      font-weight: 600; font-size: 0.88rem; letter-spacing: 0.03em;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .contact-btn:hover {
+      background: var(--navy); color: var(--cream);
+      transform: translate(-2px,-2px);
+    }
+    .contact-btn.primary {
+      background: var(--coral); border-color: var(--coral); color: #fff;
+    }
+    .contact-btn.primary:hover {
+      background: #e85555; border-color: #e85555;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.8rem 2.5rem;
+      border-top: 2px solid var(--navy);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; color: #777;
+    }
+    footer span { font-family: 'Caveat', cursive; font-size: 1rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes float1 { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-14px) rotate(4deg)} }
+    @keyframes float2 { 0%,100%{transform:translateY(0) rotate(6deg)} 50%{transform:translateY(-10px) rotate(-6deg)} }
+    @keyframes float3 { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-18px) rotate(8deg)} }
+    @keyframes wiggle { 0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)} }
+    .doodle-float1 { animation: float1 5s ease-in-out infinite; }
+    .doodle-float2 { animation: float2 6.5s ease-in-out infinite; }
+    .doodle-float3 { animation: float3 4.5s ease-in-out infinite; }
+    .doodle-wiggle { animation: wiggle 3.5s ease-in-out infinite; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    .hero-inner > * { animation: fadeUp 0.7s ease both; }
+    .hero-eyebrow { animation-delay: 0.05s; }
+    .hero-name    { animation-delay: 0.15s; }
+    .hero-tagline { animation-delay: 0.28s; }
+    .hero-cta     { animation-delay: 0.4s;  }
+
+    @media (max-width: 680px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { gap: 1.2rem; }
+      #hero { padding: 5rem 1.2rem 2rem; }
+      section { padding: 3.5rem 1.2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-doodle-wrap { display: none; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">KP</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <svg class="hero-doodles" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="doodle-float1" style="transform-origin:900px 120px">
+      <path d="M860 80 Q880 60 900 80 Q920 100 940 80 Q960 60 980 80" stroke="#FF6B6B" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="doodle-float2" style="transform-origin:1060px 200px">
+      <text x="1040" y="170" font-size="28" fill="#FFD93D" font-family="serif">✦</text>
+      <text x="1080" y="210" font-size="18" fill="#A8A4CE" font-family="serif">✦</text>
+      <text x="1020" y="220" font-size="14" fill="#FF6B6B" font-family="serif">✦</text>
+    </g>
+    <g class="doodle-float3" style="transform-origin:130px 300px">
+      <circle cx="130" cy="300" r="40" stroke="#4ECDC4" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+    </g>
+    <g class="doodle-wiggle" style="transform-origin:1050px 580px">
+      <path d="M1020 560 Q1050 540 1060 570 Q1065 590 1040 600" stroke="#A8A4CE" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M1040 600 L1028 591 M1040 600 L1048 588" stroke="#A8A4CE" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g opacity="0.35">
+      <circle cx="80" cy="160" r="4" fill="#FF6B6B"/>
+      <circle cx="100" cy="175" r="3" fill="#FFD93D"/>
+      <circle cx="65" cy="190" r="3.5" fill="#4ECDC4"/>
+      <circle cx="95" cy="200" r="2.5" fill="#A8A4CE"/>
+    </g>
+    <g class="doodle-float1" style="transform-origin:180px 680px; animation-delay:-2s">
+      <path d="M120 670 L120 700 L200 700 L200 670" stroke="#FFD93D" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g opacity="0.5">
+      <path d="M300 50 L320 50 L328 30 L336 70 L344 50 L360 50" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g class="doodle-float2" style="transform-origin:1100px 450px; animation-delay:-1s">
+      <path d="M1060 440 Q1075 430 1090 440 Q1105 450 1120 440" stroke="#4ECDC4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M1060 455 Q1075 445 1090 455 Q1105 465 1120 455" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    </g>
+    <g class="doodle-float3" style="transform-origin:200px 580px; animation-delay:-3s">
+      <path d="M200 580 Q210 565 220 580 Q230 595 215 605 Q200 615 190 600 Q180 585 195 572" stroke="#A8A4CE" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow">hey there, I'm —</p>
+    <h1 class="hero-name">Kaustubh<br/><span>Pawar.</span></h1>
+    <p class="hero-tagline">Computer Engineering student & hardware builder. I design systems from the register level up to the application layer.</p>
+    <a href="#projects" class="hero-cta">See my work ↓</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">// about me</p>
+        <h2 class="section-title">Engineering firmware<br/>& flight hardware.</h2>
+        <p>I'm a Computer Engineering student transferring to the University of California, Irvine (UCI) this Fall. I specialize in bridging the gap between hardware and software, focusing on microcontrollers, embedded systems, and custom PCB designs.</p>
+        <p>When I'm not writing low-level drivers or routing traces in KiCad, you can find me spinning up data structures in Python or tracking real-time hardware metrics.</p>
+        <div class="skills-list">
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">STM32 Hardware</span>
+          <span class="skill-tag">KiCad (PCB Design)</span>
+          <span class="skill-tag">SPI / I2C Protocols</span>
+          <span class="skill-tag">Computer Architecture</span>
+          <span class="skill-tag">Data Structures</span>
+          <span class="skill-tag">Git</span>
+        </div>
+      </div>
+      <div class="about-doodle-wrap">
+        <svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="50" y="50" width="200" height="200" fill="#2D2D4A" stroke="#FFD93D" stroke-width="3"/>
+          <rect x="60" y="60" width="180" height="180" fill="none" stroke="rgba(255,217,61,0.2)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="150" y="175" text-anchor="middle" font-size="72" fill="#FFD93D">🚀</text>
+          <text x="28" y="42" font-size="18" fill="#FF6B6B">✦</text>
+          <text x="252" y="42" font-size="14" fill="#4ECDC4">✦</text>
+          <text x="28" y="270" font-size="12" fill="#A8A4CE">✦</text>
+          <text x="254" y="270" font-size="20" fill="#FFD93D">✦</text>
+          <path d="M50 268 Q80 258 110 268 Q140 278 170 268 Q200 258 230 268 Q250 274 255 268" stroke="#4ECDC4" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">// portfolio projects</p>
+    <h2 class="section-title">Things I've built.</h2>
+
+    <svg width="100%" height="30" viewBox="0 0 400 30" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:2rem;max-width:400px" aria-hidden="true">
+      <path d="M0 15 Q40 5 80 15 Q120 25 160 15 Q200 5 240 15 Q280 25 320 15 Q360 5 400 15" stroke="#FF6B6B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+
+    <div class="projects-grid">
+      <div class="project-card" 
+           data-title="Autonomous Quadcopter Firmware"
+           data-images="https://media.istockphoto.com/id/1316134499/photo/a-concept-image-of-a-magnifying-glass-on-blue-background-with-a-word-example-zoom-inside-the.jpg?s=612x612&w=0&k=20&c=sZM5HlZvHFYnzjrhaStRpex43URlxg6wwJXff3BE9VA=, https://www.shutterstock.com/image-photo/word-example-written-on-magnifying-600nw-2125644341.jpg" 
+           data-repo="https://github.com/your-username/drone-firmware"
+           data-desc="This custom flight controller structure is written completely bare-metal to coordinate sensor states, real-time PID tuning loops, and precise PWM signaling for ESC sub-components. Built directly on top of the high-performance STM32 platform."
+           data-steps="Configured system core clocks and nested vector interrupt controllers (NVIC).,Wrote bare-metal SPI drivers to poll the IMU sensor array at 1kHz.,Implemented quaternion-based orientation filtering.,Designed execution loops ensuring deterministic timing constraints.">
+        <div class="card-accent" style="background:var(--coral)"></div>
+        <h3>🛸 Autonomous Quadcopter Firmware</h3>
+        <p>A custom drone flight controller programmed from scratch using the STM32H743 MCU. Handles real-time sensor fusion and high-frequency control loops.</p>
+        <div class="card-tags">
+          <span class="card-tag">STM32 Hardware</span>
+          <span class="card-tag">Bare-Metal C++</span>
+          <span class="card-tag">Control Systems</span>
+        </div>
+        <a href="#" class="card-link project-trigger-btn">View project →</a>
+      </div>
+
+      <div class="project-card"
+           data-title="Rocket Data Acquisition System"
+           data-images=""
+           data-repo="https://github.com/your-username/rocket-daq"
+           data-desc="An on-board telemetry system structured to gather and log environmental data points under high acceleration profiles. The physical PCB was optimized for size, weight, and mechanical structure constraints."
+           data-steps="Designed structural multi-layer schema inside KiCad.,Routed critical traces using matched impedance setups where necessary.,Integrated Flash memory blocks communicating across high-speed hardware SPI lines.,Conducted structural power-rail stability analysis down to target components.">
+        <div class="card-accent" style="background:var(--mint)"></div>
+        <h3>🚀 Rocket Data Acquisition System</h3>
+        <p>A flight data logger featuring custom PCB layouts designed in KiCad. Implements high-speed SPI communication to log data from accelerometers, gyroscopes, and barometers.</p>
+        <div class="card-tags">
+          <span class="card-tag">KiCad</span>
+          <span class="card-tag">SPI Protocol</span>
+          <span class="card-tag">PCB Design</span>
+          <span class="card-tag">Sensors</span>
+        </div>
+        <a href="#" class="card-link project-trigger-btn">View project →</a>
+      </div>
+
+      <div class="project-card"
+           data-title="Custom Hardware Interfaces"
+           data-images=""
+           data-repo="https://github.com/your-username/hardware-drivers"
+           data-desc="A library of optimization structures for lower-level peripherals, designed to bypass bulky factory HAL abstractions to maximize processor execution timelines."
+           data-steps="Analyzed device datasheets to locate exact register bitwise layouts.,Wrote custom I2C handling code with custom clock configuration routines.,Created circular-buffer tracking arrays to avoid streaming blocks.,Engineered comprehensive fault detection parameters.">
+        <div class="card-accent" style="background:var(--gold)"></div>
+        <h3>💻 Custom Hardware Interfaces</h3>
+        <p>Low-level driver development for various peripheral interfaces. Features robust error-handling structures and register-level performance optimizations.</p>
+        <div class="card-tags">
+          <span class="card-tag">C++</span>
+          <span class="card-tag">Embedded Software</span>
+          <span class="card-tag">I2C</span>
+        </div>
+        <a href="#" class="card-link project-trigger-btn">View project →</a>
+      </div>
+    </div>
+
+    <svg width="120" height="80" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg" style="position:absolute;right:2.5rem;bottom:3rem;opacity:0.6" aria-hidden="true" class="doodle-float2">
+      <text x="0" y="50" font-size="40" fill="#A8A4CE">✦</text>
+      <path d="M60 10 Q80 0 90 20 Q100 40 75 45" stroke="#4ECDC4" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <text x="85" y="75" font-size="22" fill="#FFD93D">✦</text>
+    </svg>
+  </div>
+</section>
+
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-window">
+    <button class="modal-close-btn" id="modalClose">&times;</button>
+    <p class="modal-label">// project deep dive</p>
+    <h2 class="modal-title" id="modalTitle">Project Title</h2>
+    
+    <div class="modal-slideshow-wrap" id="slideshowContainer">
+      <button class="slide-nav-btn slide-nav-prev" id="prevSlide">←</button>
+      
+      <div class="modal-img-placeholder" id="modalPlaceholder">📸 No preview image specified (Add links in data-images attribute)</div>
+      <button class="slide-nav-btn slide-nav-next" id="nextSlide">→</button>
+    </div>
+
+    <p class="modal-body-desc" id="modalDesc">Detailed description goes here.</p>
+    
+    <div class="modal-repo-box" id="modalRepoSection">
+      <span class="modal-repo-text">Explore the source code and schematics:</span>
+      <a href="#" target="_blank" rel="noopener" class="modal-repo-link" id="modalRepoLink">⌥ GitHub Repository →</a>
+    </div>
+    
+    <h3 class="modal-steps-heading">Implementation Steps</h3>
+    <ul class="modal-steps-list" id="modalSteps">
+      </ul>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="section-inner">
+    <svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 1.5rem;display:block" aria-hidden="true">
+      <text x="15"  y="30" font-size="22" fill="#FF6B6B">✦</text>
+      <text x="60"  y="28" font-size="16" fill="#FFD93D">✦</text>
+      <text x="100" y="32" font-size="26" fill="#4ECDC4">✦</text>
+      <text x="148" y="26" font-size="14" fill="#A8A4CE">✦</text>
+      <text x="178" y="32" font-size="20" fill="#FF6B6B">✦</text>
+    </svg>
+
+    <p class="section-label" style="text-align:center">// say hi</p>
+    <h2 class="section-title">Let's build<br/>something together.</h2>
+    <p>Whether it's a project collaboration, embedded hardware talk, or an internship opportunity—my inbox is open.</p>
+    <div class="contact-links">
+      <a href="mailto:kaustubhpawar0629@gmail.com" class="contact-btn primary">✉ Email me</a>
+      <a href="https://github.com/KPawar0629" target="_blank" rel="noopener" class="contact-btn">⌥ GitHub</a>
+      <a href="https://linkedin.com/" target="_blank" rel="noopener" class="contact-btn">in LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Kaustubh Pawar 2026</span>
+  <p>Built with ☕ and stubbornness.</p>
+</footer>
+
+<script>
+  const modalOverlay = document.getElementById('projectModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalSteps = document.getElementById('modalSteps');
+  const modalPlaceholder = document.getElementById('modalPlaceholder');
+  const slideshowContainer = document.getElementById('slideshowContainer');
+  const prevBtn = document.getElementById('prevSlide');
+  const nextBtn = document.getElementById('nextSlide');
+  const modalRepoSection = document.getElementById('modalRepoSection');
+  const modalRepoLink = document.getElementById('modalRepoLink');
+
+  let currentSlides = [];
+  let currentSlideIndex = 0;
+
+  function showSlide(index) {
+    if (currentSlides.length === 0) return;
+    
+    if (index >= currentSlides.length) currentSlideIndex = 0;
+    else if (index < 0) currentSlideIndex = currentSlides.length - 1;
+    else currentSlideIndex = index;
+
+    const allImgElements = slideshowContainer.querySelectorAll('.modal-slide-img');
+    allImgElements.forEach((img, i) => {
+      if (i === currentSlideIndex) {
+        img.classList.add('active');
+      } else {
+        img.classList.remove('active');
+      }
+    });
+  }
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    const triggerLink = card.querySelector('.project-trigger-btn');
+    if (triggerLink) {
+      triggerLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const title = card.getAttribute('data-title');
+        const desc = card.getAttribute('data-desc');
+        const repoUrl = card.getAttribute('data-repo');
+        const stepsRaw = card.getAttribute('data-steps');
+        const imagesRaw = card.getAttribute('data-images');
+        
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        
+        if (repoUrl && repoUrl.trim() !== "") {
+          modalRepoLink.href = repoUrl;
+          modalRepoSection.style.display = 'flex';
+        } else {
+          modalRepoSection.style.display = 'none';
+        }
+
+        slideshowContainer.querySelectorAll('.modal-slide-img').forEach(el => el.remove());
+        currentSlides = [];
+        currentSlideIndex = 0;
+
+        if (imagesRaw && imagesRaw.trim() !== "") {
+          currentSlides = imagesRaw.split(',').map(url => url.trim()).filter(url => url !== "");
+        }
+
+        if (currentSlides.length > 0) {
+          modalPlaceholder.style.display = 'none';
+          
+          currentSlides.forEach((url, index) => {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = `${title} view snapshot ${index + 1}`;
+            img.classList.add('modal-slide-img');
+            slideshowContainer.appendChild(img);
+          });
+          
+          if (currentSlides.length > 1) {
+            prevBtn.style.display = 'flex';
+            nextBtn.style.display = 'flex';
+          } else {
+            prevBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
+          }
+          
+          showSlide(0);
+        } else {
+          modalPlaceholder.style.display = 'block';
+          prevBtn.style.display = 'none';
+          nextBtn.style.display = 'none';
+        }
+
+        modalSteps.innerHTML = "";
+        if (stepsRaw) {
+          const stepsArray = stepsRaw.split(',');
+          stepsArray.forEach(step => {
+            if (step.trim() !== "") {
+              const li = document.createElement('li');
+              li.textContent = step.trim();
+              modalSteps.appendChild(li);
+            }
+          });
+        }
+
+        modalOverlay.classList.add('active');
+        document.body.classList.add('modal-open');
+      });
+    }
+  });
+
+  nextBtn.addEventListener('click', () => showSlide(currentSlideIndex + 1));
+  prevBtn.addEventListener('click', () => showSlide(currentSlideIndex - 1));
+
+  function closeModalWindow() {
+    modalOverlay.classList.remove('active');
+    document.body.classList.remove('modal-open');
+  }
+
+  modalClose.addEventListener('click', closeModalWindow);
+  
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModalWindow();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!modalOverlay.classList.contains('active')) return;
+    
+    if (e.key === 'Escape') closeModalWindow();
+    else if (e.key === 'ArrowRight' && currentSlides.length > 1) showSlide(currentSlideIndex + 1);
+    else if (e.key === 'ArrowLeft' && currentSlides.length > 1) showSlide(currentSlideIndex - 1);
+  });
+</script>
+
+</body>
+</html>
